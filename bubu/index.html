@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For You — a Sweet Message</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card" role="application">
+    <header>
+      <div class="logo">♡</div>
+      <div>
+        <h1>For my love</h1>
+        <p class="lead">A small, responsive message page — add photos & notes, play a slideshow, and save the memory.</p>
+      </div>
+    </header>
+
+    <div class="main">
+      <div class="left">
+        <section class="hero" aria-label="main message">
+          <div class="text">
+            <p class="message" id="mainMessage">Hey — I'm thinking of you. 💕</p>
+          
+          </div>
+          <div class="controls">
+            <button class="btn" id="editBtn">Edit</button>
+            <button class="btn ghost" id="slideshowBtn">Play Slideshow</button>
+            <button class="btn ghost" id="saveBtn">Save (local)</button>
+          </div>
+        </section>
+
+        <section>
+          <h3 style="margin:4px 0 8px 0">Gallery</h3>
+          <div class="gallery" id="gallery" aria-live="polite">
+            <!-- thumbnails inserted here -->
+          </div>
+        </section>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <label for="titleInput">Your message (visible)</label>
+          <input type="text" id="titleInput" placeholder="Type a sweet line...">
+        </div>
+
+        <div class="panel">
+          <label>Add photos</label>
+          <div class="photo-uploader">
+            <label class="file-label" for="photoInput">+ Add Photos</label>
+            <input type="file" id="photoInput" class="uploader-input" accept="image/*" multiple>
+            <button class="btn ghost" id="clearBtn">Clear Gallery</button>
+          </div>
+          <small style="display:block;margin-top:8px;color:var(--muted)">Tip: upload from your phone to make it personal.</small>
+        </div>
+
+        <div class="panel">
+          <label>Selected photo note</label>
+          <textarea id="photoNote" placeholder="Write a note for the selected photo"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" id="saveNoteBtn">Save Note</button>
+            <button class="btn ghost" id="removePhotoNoteBtn">Remove Note</button>
+          </div>
+        </div>
+
+        <!-- 🎵 Music Panel -->
+        <div class="panel">
+          <label>Background Music</label>
+          <input type="file" id="musicInput" accept="audio/*">
+          <div class="music-controls">
+            <button class="btn" id="playMusicBtn">Play</button>
+            <button class="btn ghost" id="pauseMusicBtn">Pause</button>
+          </div>
+          <audio id="bgMusic" loop></audio>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+     
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" id="printBtn">Print / Save as PDF</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- slideshow modal -->
+  <div class="modal" id="modal">
+    <div class="slide" role="dialog" aria-modal="true">
+      <button class="close-slide" id="closeModal">✕</button>
+      <img id="slideImg" src="" alt="slideshow image">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
